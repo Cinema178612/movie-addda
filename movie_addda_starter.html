@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOVIE ADDDA | Telugu Movies Website</title>
+<style>
+:root{--bg:#090a0f;--panel:#141620;--muted:#a7a9b5;--accent:#ffb000;--text:#f7f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;background:#0d0e15;position:sticky;top:0;z-index:5;border-bottom:1px solid #252735}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px}nav a{color:#ddd;text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}
+.search{background:#20222e;border:1px solid #343746;color:white;padding:11px 14px;border-radius:22px;width:210px}
+.hero{padding:72px 7%;min-height:330px;background:linear-gradient(90deg,rgba(7,8,13,.98),rgba(7,8,13,.75),rgba(7,8,13,.25)),linear-gradient(135deg,#39240c,#171b2c 55%,#542c14)}
+.eyebrow{color:var(--accent);font-size:12px;letter-spacing:3px;font-weight:bold}.hero h1{font-size:clamp(34px,5vw,58px);max-width:650px;margin:14px 0}.hero p{color:#d0d0d7;max-width:540px;line-height:1.6}.notice{display:inline-block;color:#ffe3a3;background:#3a2b0c;border:1px solid #6b5018;padding:9px 12px;border-radius:8px;font-size:12px;margin-top:8px}
+main{padding:30px 6% 70px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 0 16px}.section-head h2{font-size:21px;margin:0}.section-head small{color:var(--muted)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 25px}.filter{border:1px solid #343746;background:#151722;color:#ddd;padding:8px 14px;border-radius:20px;cursor:pointer}.filter.active,.filter:hover{background:var(--accent);color:#151515;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px}.movie{background:var(--panel);border:1px solid #252838;border-radius:12px;overflow:hidden;transition:.2s}.movie:hover{transform:translateY(-4px);border-color:#76602d}.poster{height:215px;display:flex;align-items:end;padding:13px;background:linear-gradient(145deg,#303c54,#10131d 65%,#63401b);position:relative}.poster:after{content:"TELUGU";position:absolute;top:12px;left:12px;font-size:9px;letter-spacing:1px;color:#ffe0a0;background:#19191999;padding:5px 7px;border-radius:4px}.poster b{font-size:19px;text-shadow:0 2px 8px #000}.details{padding:12px}.details h3{font-size:14px;margin:0 0 7px}.meta{font-size:11px;color:var(--muted);margin-bottom:12px}.watch{display:block;text-align:center;text-decoration:none;background:#292c39;color:#fff;padding:9px;border-radius:7px;font-size:12px}.watch:hover{background:var(--accent);color:#111}
+.empty{display:none;color:var(--muted);padding:30px;text-align:center}.foot{border-top:1px solid #252735;padding:25px 6%;color:#858795;font-size:12px;line-height:1.6}
+@media(max-width:700px){header{flex-wrap:wrap;gap:15px}nav{order:3;width:100%;overflow:auto;padding-bottom:4px}.search{width:160px}.hero{padding:55px 6%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.poster{height:190px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MOVIE <span>ADDDA</span></div>
+  <nav><a href="#home">Home</a><a href="#movies">Movies</a><a href="#about">About</a></nav>
+  <input id="search" class="search" type="search" placeholder="Search movies..." aria-label="Search movies">
+</header>
+<section class="hero" id="home">
+  <div class="eyebrow">YOUR TELUGU MOVIE DESTINATION</div>
+  <h1>Stories worth watching.</h1>
+  <p>Explore Telugu films, browse genres and find official places to watch them.</p>
+  <div class="notice">MOVIE ADDDA is a website prototype. Watch links should point to authorized platforms.</div>
+</section>
+<main id="movies">
+  <div class="section-head"><h2>Explore Telugu Movies</h2><small id="count">6 titles</small></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-genre="All">All</button>
+    <button class="filter" data-genre="Action">Action</button>
+    <button class="filter" data-genre="Drama">Drama</button>
+    <button class="filter" data-genre="Comedy">Comedy</button>
+    <button class="filter" data-genre="Thriller">Thriller</button>
+  </div>
+  <div class="grid" id="grid">
+    <article class="movie" data-title="Sample Action Film" data-genre="Action"><div class="poster"><b>Sample Action Film</b></div><div class="details"><h3>Sample Action Film</h3><div class="meta">Telugu · Action · 2025</div><a class="watch" href="#" aria-label="Add official watch link">Add official watch link</a></div></article>
+    <article class="movie" data-title="Sample Family Drama" data-genre="Drama"><div class="poster" style="background:linear-gradient(145deg,#765344,#25202a 65%,#b08b54)"><b>Sample Family Drama</b></div><div class="details"><h3>Sample Family Drama</h3><div class="meta">Telugu · Drama · 2025</div><a class="watch" href="#">Add official watch link</a></div></article>
+    <article class="movie" data-title="Sample Comedy Film" data-genre="Comedy"><div class="poster" style="background:linear-gradient(145deg,#4a735d,#202a2c 65%,#a27b35)"><b>Sample Comedy Film</b></div><div class="details"><h3>Sample Comedy Film</h3><div class="meta">Telugu · Comedy · 2024</div><a class="watch" href="#">Add official watch link</a></div></article>
+    <article class="movie" data-title="Sample Mystery" data-genre="Thriller"><div class="poster" style="background:linear-gradient(145deg,#34435c,#111521 65%,#435b60)"><b>Sample Mystery</b></div><div class="details"><h3>Sample Mystery</h3><div class="meta">Telugu · Thriller · 2025</div><a class="watch" href="#">Add official watch link</a></div></article>
+    <article class="movie" data-title="Sample Love Story" data-genre="Drama"><div class="poster" style="background:linear-gradient(145deg,#7d465a,#2a1c32 65%,#b78a68)"><b>Sample Love Story</b></div><div class="details"><h3>Sample Love Story</h3><div class="meta">Telugu · Drama · 2024</div><a class="watch" href="#">Add official watch link</a></div></article>
+    <article class="movie" data-title="Sample Crime Story" data-genre="Thriller"><div class="poster" style="background:linear-gradient(145deg,#505050,#17191e 65%,#8a542f)"><b>Sample Crime Story</b></div><div class="details"><h3>Sample Crime Story</h3><div class="meta">Telugu · Thriller · 2024</div><a class="watch" href="#">Add official watch link</a></div></article>
+  </div>
+  <div class="empty" id="empty">No matching movies found.</div>
+</main>
+<footer class="foot" id="about">© 2026 MOVIE ADDDA · Telugu movie discovery prototype. Only stream or link to films when you have the necessary distribution rights or authorization.</footer>
+<script>
+let activeGenre='All';
+const cards=[...document.querySelectorAll('.movie')], search=document.getElementById('search');
+function update(){const q=search.value.toLowerCase();let shown=0;cards.forEach(c=>{const ok=(activeGenre==='All'||c.dataset.genre===activeGenre)&&c.dataset.title.toLowerCase().includes(q);c.style.display=ok?'':'none';if(ok)shown++});document.getElementById('count').textContent=shown+' titles';document.getElementById('empty').style.display=shown?'none':'block'}
+search.addEventListener('input',update);
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelector('.filter.active').classList.remove('active');b.classList.add('active');activeGenre=b.dataset.genre;update()}));
+</script>
+</body></html>
